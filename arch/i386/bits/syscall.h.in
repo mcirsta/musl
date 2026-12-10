@@ -462,3 +462,5 @@
 #define __NR_file_setattr	469
 #define __NR_listns		470
 
+/* Syllable's own calls, which Linux does not have (src/syllable) */
+#define __NR_initialize_fs	4096
