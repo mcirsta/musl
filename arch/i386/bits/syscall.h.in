@@ -466,3 +466,8 @@
 #define __NR_initialize_fs	4096
 #define __NR_stat_attr	4097
 #define __NR_write_attr	4098
+#define __NR_create_index	4099
+#define __NR_remove_index	4100
+#define __NR_stat_index	4101
+#define __NR_list_indexes	4102
+#define __NR_query	4103
