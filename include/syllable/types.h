@@ -1,0 +1,19 @@
+#ifndef _SYLLABLE_TYPES_H
+#define _SYLLABLE_TYPES_H
+
+/* The types of Syllable's own calls (<syllable/msgport.h>,
+ * <syllable/areas.h>), with the names they have always had. */
+
+#include <stdint.h>
+
+typedef int status_t;		/* below zero: an error */
+typedef int port_id;		/* a message port */
+typedef int area_id;		/* an area of memory */
+typedef int proc_id;		/* a process */
+typedef int64_t bigtime_t;	/* a time in microseconds */
+typedef uint32_t flags_t;
+
+#define OS_NAME_LENGTH		64	/* of a port or an area, with its zero */
+#define INFINITE_TIMEOUT	INT64_MAX
+
+#endif

@@ -16,5 +16,24 @@
 #define SYS_syllable_stat_index	4101
 #define SYS_syllable_list_indexes	4102
 #define SYS_syllable_query	4103
+#define SYS_syllable_create_port	4104
+#define SYS_syllable_delete_port	4105
+#define SYS_syllable_send_msg	4106
+#define SYS_syllable_get_msg	4107
+#define SYS_syllable_raw_send_msg_x	4108
+#define SYS_syllable_raw_get_msg_x	4109
+#define SYS_syllable_get_msg_size	4110
+#define SYS_syllable_get_port_info	4111
+#define SYS_syllable_get_next_port_info	4112
+#define SYS_syllable_make_port_public	4113
+#define SYS_syllable_make_port_private	4114
+#define SYS_syllable_find_port	4115
+#define SYS_syllable_get_app_server_port	4116
+#define SYS_syllable_set_app_server_port	4117
+#define SYS_syllable_create_area	4118
+#define SYS_syllable_clone_area	4119
+#define SYS_syllable_delete_area	4120
+#define SYS_syllable_remap_area	4121
+#define SYS_syllable_get_area_info	4122
 
 #endif
