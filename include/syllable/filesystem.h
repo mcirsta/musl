@@ -81,6 +81,97 @@ struct query_cursor {
  * more. Call it again with the same __cursor for the next ones. */
 int query(const char *__volume, const struct query_term *__terms, int __count, struct query_cursor *__cursor, char *__buf, unsigned long __size);
 
+/* The volumes that are mounted. get_mount_point() writes the path of the
+ * __index'th, from 0, to __buf. */
+int get_mount_point_count(void);
+int get_mount_point(int __index, char *__buf, int __len);
+
+/* What get_fs_info() tells of the volume an open file is on. The types are
+ * the kernel's, not those of <sys/stat.h>. */
+#define FS_IS_READONLY		0x00000001
+#define FS_IS_REMOVABLE		0x00000002
+#define FS_IS_PERSISTENT	0x00000004	/* kept across a restart */
+#define FS_IS_SHARED		0x00000008	/* a network file system */
+#define FS_IS_BLOCKBASED	0x00000010	/* on a block device */
+#define FS_CAN_MOUNT		0x00000020
+#define FS_HAS_MIME		0x00010000
+#define FS_HAS_ATTR		0x00020000	/* attributes */
+#define FS_HAS_QUERY		0x00040000	/* indexes and query() */
+
+typedef struct {
+	int fi_dev;
+	long long fi_root;			/* the inode of its root */
+	unsigned int fi_flags;			/* FS_* */
+	int fi_block_size;
+	int fi_io_size;
+	long long fi_total_blocks;
+	long long fi_free_blocks;
+	long long fi_free_user_blocks;
+	long long fi_total_inodes;		/* -1 if made as needed */
+	long long fi_free_inodes;
+	char fi_device_path[1024];
+	char fi_mount_args[1024];
+	char fi_volume_name[256];
+	char fi_driver_name[64];
+} fs_info;
+
+int get_fs_info(int __fd, fs_info *__info);
+
+/* Node monitors: the kernel sends a message to a port when a file or a
+ * directory changes, with the code M_NODE_MONITOR and a NodeWatchEvent_s,
+ * which the name and the path follow. */
+#define M_NODE_MONITOR		20000019
+
+enum {
+	NWATCH_NAME = 0x0001,		/* created, deleted, moved */
+	NWATCH_STAT = 0x0002,
+	NWATCH_ATTR = 0x0004,
+	NWATCH_DIR = 0x0008,		/* what is in a directory */
+	NWATCH_ALL = 0x000f,
+	NWATCH_FULL_DST_PATH = 0x0010,
+	NWATCH_MOUNT = 0x0100,
+	NWATCH_WORLD = 0x0200
+};
+
+enum {
+	NWEVENT_CREATED = 1,
+	NWEVENT_DELETED,
+	NWEVENT_MOVED,
+	NWEVENT_STAT_CHANGED,
+	NWEVENT_ATTR_WRITTEN,
+	NWEVENT_ATTR_DELETED,
+	NWEVENT_FS_MOUNTED,
+	NWEVENT_FS_UNMOUNTED
+};
+
+enum {
+	NWPATH_NONE,
+	NWPATH_OLD,
+	NWPATH_NEW
+};
+
+typedef struct {
+	int nw_nTotalSize;
+	int nw_nEvent;			/* NWEVENT_* */
+	int nw_nWhichPath;		/* NWPATH_* */
+	int nw_nMonitor;
+	void *nw_pUserData;
+	int nw_nDevice;
+	long long nw_nNode;
+	long long nw_nOldDir;
+	long long nw_nNewDir;
+	int nw_nNameLen;
+	int nw_nPathLen;
+} NodeWatchEvent_s;
+
+#define NWE_NAME(event) ((char *)((event) + 1))
+#define NWE_PATH(event) (NWE_NAME(event) + (event)->nw_nNameLen)
+
+/* Watches the open file __fd: events go to the port __port, with __data.
+ * Returns the monitor, which lasts after __fd is closed. */
+int watch_node(int __fd, int __port, unsigned int __flags, void *__data);
+int delete_node_monitor(int __monitor);
+
 #ifdef __cplusplus
 }
 #endif

@@ -35,5 +35,13 @@
 #define SYS_syllable_delete_area	4120
 #define SYS_syllable_remap_area	4121
 #define SYS_syllable_get_area_info	4122
+#define SYS_syllable_watch_node	4123
+#define SYS_syllable_delete_node_monitor	4124
+#define SYS_syllable_get_mount_point_count	4125
+#define SYS_syllable_get_mount_point	4126
+#define SYS_syllable_get_fs_info	4127
+#define SYS_syllable_get_system_info	4128
+#define SYS_syllable_get_thread_info	4129
+#define SYS_syllable_get_pci_info	4130
 
 #endif
